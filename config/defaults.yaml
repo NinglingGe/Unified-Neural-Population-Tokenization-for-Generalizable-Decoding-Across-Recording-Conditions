@@ -1,0 +1,73 @@
+# logging output directory
+output_dir: output/stage1
+
+# training
+batch_size: 64
+eval_batch_size: 32
+epochs: 1600
+num_workers: 4
+learning_rate: 2e-4
+weight_decay: 0.01
+num_warmup_epochs: 1
+max_grad_norm: 2.0
+gradient_accumulation_steps: 1
+
+# loss configuration
+kl_weight: 0.
+n2b_loss_weight: 1.0
+b2n_loss_weight: 1.0
+
+# behavior decoding
+# behavior_scale: 20
+enable_behavior_decoding: true
+behavior_loss_weight: 0.5
+behavior_loss_prob: 0.5
+behavior_mult: 4     # usually behavior will be scaled to [-1, 1], this mult factor is used to scale the range of behavior value, like to [-4, 4]
+behavior_z_score: false  # if true, use z-score normalization instead of max-scaling + behavior_mult
+
+latent_energy_weight: 0.3
+latent_smoothness_weight: 0.15
+latent_autocorr_weight: 0.1
+latent_td_beta: 1.0
+latent_beta: 0.001
+td_k: 5
+
+# spike transform
+spike_scale: 2.0
+
+# monitoring
+checkpointing_epoch_nums: 20
+validation_epoch_nums: 10
+
+# system
+mixed_precision: 'no'
+seed: 42
+
+# ema
+use_ema: true
+ema_decay: 0.999
+
+# basicdata augmentation
+use_basic_augmentation: true
+enable_aug_dropout: true
+enable_aug_jitter: true
+enable_aug_scale: true
+enable_aug_shuffle: true
+enable_aug_temporal_shift: true
+aug_scale_min: 0.9
+aug_scale_max: 1.1
+aug_temporal_shift_max: 2
+aug_shuffle_prob: 0.2
+aug_dropout_prob: 0.2
+aug_jitter_std: 0.05
+
+# mixup augmentation
+use_mixup: true
+mixup_alpha: 0.2
+mixup_prob: 0.5
+
+# cutout augmentation
+use_cutout: true
+cutout_length: 2
+cutout_prob: 0.5
+cutout_n_holes: 1

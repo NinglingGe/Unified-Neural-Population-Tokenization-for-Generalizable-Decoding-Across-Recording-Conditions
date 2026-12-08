@@ -1,0 +1,40 @@
+
+defaults:
+  - defaults.yaml
+  - model: neural_behavior_vae.yaml
+  - dataset: co_rt_multi_subject.yaml
+  - _self_
+
+# exp-name
+exp_name: multi_subject_behavior_zscore
+
+# preprocess
+behavior_z_score: true  # if true, use z-score normalization instead of max-scaling + behavior_mult
+
+# model_version
+model_version: neural_behavior_vae
+
+# task
+task: co_rt
+
+# hydra output subdir
+hydra:
+  run:
+    dir: ${output_dir}/${task}/${model_version}/${exp_name}/${epochs}e_${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    name: ${model_version}_${exp_name}_${epochs}e
+
+# epochs
+epochs: 1500
+
+# save checkpoint every n epochs
+validation_epoch_nums: 20
+checkpointing_steps: 50000
+
+# loss
+n2b_loss_weight: 0.1
+b2n_loss_weight: 0.1
+behavior_loss_weight: 0.6
+latent_smoothness_weight: 5.0
+latent_autocorr_weight: 0.1   # weight for 1-lag autocorr loss (range [0,2], ~0.1-0.5 recommended)
+kl_weight: 0   # no kl_loss used

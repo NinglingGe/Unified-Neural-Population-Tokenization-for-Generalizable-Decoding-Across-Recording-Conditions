@@ -1,0 +1,18 @@
+# UT+SPINT decoder on frozen UT stage-1 latents. Shares hyperparameters with co_rt_spint.yaml.
+window_size: 50
+batch_size: 32
+epochs: 50
+
+optimizer:
+  lr: 1e-5
+  weight_decay: 0.0
+
+net:
+  _target_: src.models.ut_spint.UTSpintModel
+  model_dim: 1024
+  num_covariates: 2
+  window_size: ${window_size}
+  latent_dim: 16
+  num_heads: 64
+  num_layers: 1
+  tf_drop_rate: 0.1

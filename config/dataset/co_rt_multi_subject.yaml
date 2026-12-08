@@ -1,0 +1,14 @@
+pkl_file: data/poyomp_center_out_random_target_20ms.pkl
+
+train_subjects:
+  - c
+  - m
+  - j
+test_subjects:
+  - t
+
+val_sessions_per_train_subject: 2
+train_sessions_per_train_subject: null
+
+# cfg
+time_bins: 32

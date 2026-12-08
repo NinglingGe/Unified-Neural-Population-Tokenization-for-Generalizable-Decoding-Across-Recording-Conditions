@@ -1,0 +1,40 @@
+neural_vae:
+  # Model architecture
+  unified_n: 64
+  proj_channel: 32
+  latent_dim: 16
+
+  # Projector config
+  num_blocks_proj: 2
+  use_attention_proj: true
+
+  # Encoder/Decoder config
+  encoder_ch: 64
+  ch_mult: [1, 2, 2, 4]
+  num_res_blocks: [2, 2, 2, 2]
+  attn_resolutions: [4]
+
+  # Reconstructor config
+  num_blocks_recon: 2
+  use_attention_recon: false
+  dropout: 0.1
+
+behavior_vae:
+  latent_dim: 4
+  num_res_blocks: 2
+  dropout: 0.1
+
+# mapper
+n2b_mapper:
+  hidden_dims: null
+  dropout: 0.1
+
+b2n_mapper:
+  hidden_dims: null
+  dropout: 0.1
+
+# behavior decoder
+behavior_decoder:
+  type: linear            # 'linear' or 'gru'
+  gru_n_layers: 1         # number of stacked GRU layers (only used when type=gru)
+  linear_n_layers: 1      # number of output linear layers (applies to both types)

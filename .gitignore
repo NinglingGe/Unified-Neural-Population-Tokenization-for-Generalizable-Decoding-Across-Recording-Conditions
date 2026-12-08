@@ -1,0 +1,30 @@
+# Paper PDF
+AAAI2027_Unified_Tokenizer (3).pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+
+# Training outputs & checkpoints
+output/
+outputs/
+multirun/
+wandb/
+*.pt
+*.pth
+*.ckpt
+
+# Datasets
+/data/
+*.pkl
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

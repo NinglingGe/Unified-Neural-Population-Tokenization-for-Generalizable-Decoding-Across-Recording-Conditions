@@ -1,0 +1,19 @@
+# Model architecture
+unified_n: 64
+proj_channel: 32
+latent_dim: 16
+
+# Projector config
+num_blocks_proj: 2
+use_attention_proj: true
+
+# Encoder/Decoder config
+encoder_ch: 64
+ch_mult: [1, 2, 2, 4]
+num_res_blocks: [2, 2, 2, 2]
+attn_resolutions: [4]
+
+# Reconstructor config
+num_blocks_recon: 2
+use_attention_recon: false
+dropout: 0.1

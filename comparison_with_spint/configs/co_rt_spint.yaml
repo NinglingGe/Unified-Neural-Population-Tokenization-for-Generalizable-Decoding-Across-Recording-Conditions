@@ -1,0 +1,30 @@
+# SPINT baseline on the CO+RT dataset, copied from falcon_m1.yaml.
+# Changed: num_covariates, window_size, max_trial_length.
+window_size: 50
+max_trial_length: 100
+calibration_n_trials: 10
+batch_size: 32
+epochs: 50
+
+optimizer:
+  lr: 1e-5
+  weight_decay: 0.0
+
+net:
+  _target_: src.models.spint.SpintModel
+  model_dim: 1024
+  num_covariates: 2
+  window_size: ${window_size}
+  num_heads: 64
+  num_layers: 1
+  num_id_layers: 3
+
+  use_learnable_id: true
+  learnable_id_type: 'mlp'
+  learnable_rep: true
+  dropout_rate: 0.0
+  dynamic_dropout: true
+  dynamic_dropout_low: 0.0
+  dynamic_dropout_high: 1.0
+  tf_drop_rate: 0.1
+  readin_layer_type: 'mlp'

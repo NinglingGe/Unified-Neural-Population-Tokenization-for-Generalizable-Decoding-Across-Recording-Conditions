@@ -1,0 +1,31 @@
+# "trialed" means the raw poyo data has been preprocessed and split into trials
+# these trials are saved in pkl files, with the same format as "merged_CO_20ms.pkl"
+
+defaults:
+  - defaults.yaml
+  - model: neural_behavior_vae.yaml
+  - dataset: rt_multi_subject.yaml
+  - _self_
+
+# exp-name
+exp_name: multi_subject
+
+# model_version
+model_version: neural_behavior_vae
+
+# task
+task: rt
+
+# hydra output subdir
+hydra:
+  run:
+    dir: ${output_dir}/${stage_dir}/${task}/${model_version}/${exp_name}/${epochs}e_${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    name: ${model_version}_${exp_name}_${epochs}e
+
+# epochs
+epochs: 10
+
+# save checkpoint every n epochs
+validation_epoch_nums: 2
+checkpointing_steps: 5
